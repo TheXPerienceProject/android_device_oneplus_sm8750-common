@@ -85,7 +85,10 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\n.*OPLUS_FEATURE_WIFI_FTM[\s\S]*?OPLUS_FEATURE_WIFI_FTM.*\n', ''),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'\n.*OPLUS_FEATURE_DSIPLAY[\s\S]*?OPLUS_FEATURE_DSIPLAY.*\n', ''),
-    'vendor/etc/media_codecs_sun.xml': blob_fixup()
+    (
+        'vendor/etc/media_codecs_sun.xml',
+        'vendor/etc/media_codecs_tuna_v0.xml',
+    ): blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', '')
         #FIX HDR ENCODER
         .regex_replace(
